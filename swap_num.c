@@ -1,15 +1,10 @@
 #include <stdio.h>
+void call_by_reference(int *a, int*b);
 void call_by_value(int a, int b){
 	int temp=a;
 	a=b;
 	b=temp;
 	printf("\n[Inside the CALL BY VALUE swap function, x:%d and y:%d]\n", a, b);
-}
-void call_by_reference(int *a, int *b){
-	int tempo=*a;
-	*a=*b;
-	*b=tempo;
-	printf("\n[Inside the CALL BY REFERENCE swap function, x: %d and y: %d]\n", *a, *b);
 }
 int main(){
 	int x, y, p, q;
@@ -26,4 +21,10 @@ int main(){
 	printf("\nThe two numbers AFTER swap is p:%d and q:%d\n", p, q);
 	printf("\nCONCLUSION: Number swap is possible by CALL BY REFERENCE, where we take the address of the value using pointers.\n");
 	return 0;
+}
+void call_by_reference(int *a, int *b){
+	int tempo=*a;
+	*a=*b;
+	*b=tempo;
+	printf("\n[Inside the CALL BY REFERENCE swap function, x: %d and y: %d]\n", *a, *b);
 }
